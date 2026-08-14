@@ -1,0 +1,54 @@
+create database MovieStreamDB;
+use MovieStreamDB;
+create table Movies (Movie_ID int primary key,
+			Movie_name varchar(30) not null,
+            Genre enum("Action","Romance","Thriller"),
+            Language varchar(30),
+            Rating decimal(3,1) check(Rating between 0 and 10),
+            Duration_Min int check(Duration_Min>0),
+            Release_Year int);
+insert Movies
+(Movie_ID, Movie_Name, Genre, Language, Rating, Duration_Min, Release_Year)
+values
+(101, 'Leo', 'Action', 'Tamil', 8.2, 164, 2023),
+(102, 'Premalu', 'Romance', 'Malayalam', 8.5, 156, 2024),
+(103, 'KGF', 'Action', 'Kannada', 8.4, 168, 2018),
+(104, 'Drishyam', 'Thriller', 'Malayalam', 8.6, 160, 2013),
+(105, 'Jawan', 'Action', 'Hindi', 7.4, 169, 2023),
+(106, '96', 'Romance', 'Tamil', 8.5, 158, 2018);
+
+select * from Movies;
+
+select Movie_name, Rating from Movies;
+
+select distinct Genre from Movies;
+
+select distinct language from Movies;
+
+select * from movies limit 3;
+
+select * from movies order by Rating desc limit 2;
+
+select * from movies where rating > 8.0;
+
+select * from movies where release_year>2020;
+
+select * from movies where genre = "action";
+
+select * from movies order by Rating desc;
+
+select * from movies order by Release_year asc;
+
+select max(rating) as maximum_rating from movies;
+
+select min(duration_min) from movies;
+
+select round(avg(rating),2) from movies;
+
+select genre, count(*) from movies group by genre;
+
+select language, avg(rating) from movies group by language;
+
+select genre, count(*) as movies_count from movies group by genre having count(*)>1;
+
+select language, count(*) as movie_count from movies group by language having count(*)>1;
